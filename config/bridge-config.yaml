@@ -6,8 +6,12 @@ server:
   requireCompetitiveMode: true    # set false to allow non-competitive modes
 
 kafka:
-  bootstrapServers: "localhost:9092"
+  bootstrapServers: "d85nitghvfrjvm53g2ug.any.eu-central-1.mpx.prd.cloud.redpanda.com:9092"
   topic: "cs2.gsi.events"
-  acks: "1"                       # "all" for stronger durability guarantee
+  acks: "all"                     # cloud requires all for durability
   lingerMs: 5                     # small batching window in ms
   compressionType: "lz4"
+  securityProtocol: "SASL_SSL"
+  saslMechanism: "SCRAM-SHA-256"
+  saslUsername: "cs2-brocker"
+  saslPassword: "sKUVi0gQajnd2rcPrUGacQ5A5MX8Wa"

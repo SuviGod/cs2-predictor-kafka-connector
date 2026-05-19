@@ -5,5 +5,9 @@ public record KafkaProducerConfig(
         String topic,
         String acks,
         int lingerMs,
-        String compressionType
+        String compressionType,
+        String securityProtocol,
+        String saslMechanism,
+        String saslUsername,
+        String saslPassword
 ) {}

@@ -8,6 +8,9 @@ import org.apache.kafka.common.serialization.StringSerializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import org.apache.kafka.common.config.SaslConfigs;
+import org.apache.kafka.common.config.SslConfigs;
+
 import java.util.Properties;
 
 public class GsiEventProducer implements AutoCloseable {
@@ -25,6 +28,14 @@ public class GsiEventProducer implements AutoCloseable {
         props.put(ProducerConfig.ACKS_CONFIG, config.acks());
         props.put(ProducerConfig.LINGER_MS_CONFIG, config.lingerMs());
         props.put(ProducerConfig.COMPRESSION_TYPE_CONFIG, config.compressionType());
+        if (config.securityProtocol() != null && !config.securityProtocol().isBlank()) {
+            props.put("security.protocol", config.securityProtocol());
+            props.put(SaslConfigs.SASL_MECHANISM, config.saslMechanism());
+            props.put(SaslConfigs.SASL_JAAS_CONFIG,
+                    "org.apache.kafka.common.security.scram.ScramLoginModule required " +
+                    "username=\"" + config.saslUsername() + "\" " +
+                    "password=\"" + config.saslPassword() + "\";");
+        }
         this.producer = new KafkaProducer<>(props);
         this.topic = config.topic();
         log.info("Kafka producer ready, bootstrap={}, topic={}", config.bootstrapServers(), config.topic());
